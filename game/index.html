@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Cove — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lantern-mark" aria-hidden="true"></div>
+      <div>
+        <h1>LENTERA COVE</h1>
+        <p id="tagline">Spot the difference &middot; a harbor of small lies</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="hud-box" id="level-box">
+        <span class="hud-label">LEVEL</span>
+        <span class="hud-value" id="level-name">1 &middot; Harbor Dusk</span>
+      </div>
+      <div class="hud-box alert" id="left-box">
+        <span class="hud-label">STILL HIDING</span>
+        <span class="hud-value" id="left-count">12 LEFT</span>
+      </div>
+      <div class="hud-box" id="time-box">
+        <span class="hud-label">TIME</span>
+        <span class="hud-value" id="clock">3:00</span>
+      </div>
+      <div class="hud-box" id="score-box">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-box" id="streak-box">
+        <span class="hud-label">STREAK</span>
+        <span class="hud-value" id="streak">&times;1</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="progress-row">
+    <div id="pips" aria-label="differences found"></div>
+    <div id="message" role="status">Two pictures of the same cove. One of them is lying twelve times. Click a lie in either picture.</div>
+  </div>
+
+  <main id="stage">
+    <figure class="panel-wrap" id="wrap-left">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span class="panel-sub">the cove as it was</span></figcaption>
+      <canvas id="panel-left" width="600" height="560" tabindex="0" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>VS</span></div>
+    <figure class="panel-wrap" id="wrap-right">
+      <figcaption><span class="panel-tag lie">THE LIE</span><span class="panel-sub">same cove, small changes</span></figcaption>
+      <canvas id="panel-right" width="600" height="560" tabindex="0" aria-label="Changed picture. Click a difference."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Cove cleared!</h2>
+        <div id="overlay-stars" aria-hidden="true">&#9733;&#9733;&#9733;</div>
+        <p id="overlay-text">Every lie found.</p>
+        <div id="overlay-stats"></div>
+        <button id="overlay-btn" type="button">Next level &rarr;</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="controls">
+    <div id="buttons">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+      <button id="btn-zoom" type="button">Zoom lens <kbd>Z</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="btn-sound" type="button">Sound on <kbd>M</kbd></button>
+    </div>
+    <div id="difficulty" role="group" aria-label="Difficulty">
+      <span>Difficulty</span>
+      <button type="button" data-diff="casual">Casual &middot; 8</button>
+      <button type="button" data-diff="classic" class="active">Classic &middot; 12</button>
+      <button type="button" data-diff="expert">Expert &middot; 15</button>
+    </div>
+    <div id="found-list" aria-label="Found differences"></div>
+  </footer>
+  <p id="help">Mouse: click a difference in either picture &middot; first miss free, then wrong clicks cost time &middot; Keyboard: arrow keys move the ring, Enter marks it, Tab switches picture, H hint, Z zoom lens, P pause, R restart, M mute.</p>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
